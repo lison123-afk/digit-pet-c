@@ -1,9 +1,10 @@
 #include<stdio.h>
+#include<string.h>
 #include"digitpet.h"
 void Sayhello()
-{
-    printf("hello\n");
-    printf("this is a digit pet\n");
+{  
+    printf("============hello!==========\n");
+    printf("=====this is a digit pet!===\n");
 }
 void Drawpets()
 {
@@ -14,5 +15,10 @@ void Drawpets()
    printf("</_____\\>");
     printf("\n");
     printf(" |_| |_|");
+    printf("\n");
     
+}
+void getpetsname(char name[],pet *p)
+{
+    strcpy(p->name,name);
 }
