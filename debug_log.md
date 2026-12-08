@@ -38,3 +38,18 @@ Week1:
 *   **问题现象**：执行 `git add .` 和 `git commit` 时，终端提示 `nothing to commit, working tree clean`。
 *   **原因分析**：`git clone` 生成的 Git 仓库是 `digit-pet-c` 子文件夹，但代码文件最初建在了它的上一级目录（`gitdigitpet`）。Git 无法追踪仓库根目录之外的文件。
 *   **解决方法**：将所有的 `.c` 和 `.h` 源文件移动至 `digit-pet-c` 仓库文件夹内，再次执行 `git status`，Git 成功识别到未追踪的文件，随后正常提交。
+
+#### 5. 输入缓冲区大坑（scanf 残留字符 + fflush(stdin) 误区）
+- **现象描述**：`scanf("%d", &n)` 遇到字母、符号等非法输入时匹配失败；失败字符留在输入缓冲区，下一轮循环 `scanf` 重复读到残留字符，持续报错死循环。有人尝试用 `fflush(stdin)` 解决，在部分编译器（MSVC）碰巧生效，换到 GCC、Linux 环境就失效、行为不可预测。
+- **原理**：C 标准只规定 `fflush` 用于输出流；对普通输入流，`fflush(stdin)` 属于**未定义行为**，不是标准写法，依赖编译器扩展。`fflush(stdout)` 刷新输出是标准合法用法。
+- **解决方法**：优先用 `getchar()` 循环读到换行，可移植；如果是课程只在 Windows 跑，`fflush(stdin)` 能跑，但不推荐用于 OJ、竞赛、跨平台项目。
+
+标准稳妥示例片段：
+```c
+if(scanf("%d", &n) != 1)
+{
+    printf("not number,please input again!\n");
+    int ch;
+    while((ch=getchar() )!= '\n'&&ch!=EOF);
+    continue;
+}
