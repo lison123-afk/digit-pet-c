@@ -47,7 +47,7 @@ while(1)
         fflush(stdin);
         continue;
     }
-    if(choose<0 ||choose>=4)
+    if(choose<0 ||choose>=5)
    {
     printf("===out of range try again!===\n");
     
@@ -58,14 +58,22 @@ while(1)
      exit(1);
      break;
     case 1:
-     feed(&newpet);
+    int val1;
+    printf("===how much you want to feed===\n");
+    scanf("%d",&val1);
+    feed(&newpet,val1);
     break;
     case 2:
-    rest(&newpet);
+    int val2;
+    printf("===how much you want to rest===\n");
+    scanf("%d",&val2);
+    rest(&newpet,val2);
     break;
     case 3:
     exercise(&newpet);
     break;
+    case 4:
+    showstatus(&newpet);
     default:
     break;}
 }

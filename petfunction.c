@@ -22,10 +22,10 @@ void getpetsname(char name[],pet *p)
 {
     strcpy(p->name,name);
 }
-void feed(pet *p)
+void feed(pet *p,int val)
 {
-    if((p->Hunger-20)>0){
-        (p->Hunger)-=20;
+    if((p->Hunger-val)>0){
+        (p->Hunger)-=val;
         printf("===feed now Hungry is %d===\n",p->Hunger);
     }
     else{
@@ -34,11 +34,11 @@ void feed(pet *p)
         printf("===YOu are not hungry===\n",p->Hunger);
     }
 }
-void rest(pet *p)
+void rest(pet *p,int val)
 {
-    if((p->Energy+15)<100)
+    if((p->Energy+val)<100)
     {
-      (p->Energy)+=15;
+      (p->Energy)+=val;
       printf("===rest now Energy is %d===\n",p->Energy);
     }
     else{
@@ -68,10 +68,15 @@ void exercise(pet *p)
 void menuprint()
 {
     printf("======================================\n");
-    printf("===choose the number you want to do===\n");
-    printf("=====0.exit the game==\n");
-    printf("=====1.feed the pet===\n");
-    printf("=====2.rest the pet===\n");
-    printf("=====3.train the pet==\n");
+    printf("|| choose the number you want to do ||\n");
+    printf("||           0.exit the game        ||\n");
+    printf("||           1.feed the pet         ||\n");
+    printf("||           2.rest the pet         ||\n");
+    printf("||           3.train the pet        ||\n");
+    printf("||           4.show status          ||\n");
     printf("======================================\n");
+}
+void showstatus(pet *p)
+{
+    printf("===Now your hunger is %d,energy is %d,exp is %d===\n",p->Hunger,p->Energy,p->Exp);
 }

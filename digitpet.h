@@ -11,8 +11,9 @@ typedef struct
 void Sayhello();
 void Drawpets();
 void getpetsname(char name[],pet *p);
-void feed(pet *p);
-void rest(pet *p);
+void feed(pet *p,int val);
+void rest(pet *p,int val);
 void exercise(pet *p);
 void menuprint();
+void showstatus(pet *p);
 #endif
