@@ -53,3 +53,5 @@ if(scanf("%d", &n) != 1)
     while((ch=getchar() )!= '\n'&&ch!=EOF);
     continue;
 }
+### 6.编写程序的时候一直不写&取地址符号 导致错误 程序卡死 while死循环 一直无法排查
+解决方法：每次写scanf之后立刻加& 不要在后面忘掉
