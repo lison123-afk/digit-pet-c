@@ -6,8 +6,8 @@ int main()
 {
 Sayhello();
 Drawpets();
-pet newpet={.HP=80,.Exp=0,.Energy=60,.Hunger=40};
-
+pet newpet={.HP=80,.Exp=0,.Energy=300,.Hunger=40};
+int sectime=0;
 int n;
 char inputname[21];
 printf("===Now please input your pet's name(No more than 20 words)===\n");
@@ -47,12 +47,13 @@ while(1)
         fflush(stdin);
         continue;
     }
-    if(choose<0 ||choose>=5)
+    if(choose<0 ||choose>=6)
    {
     printf("===out of range try again!===\n");
     
     continue;
    }
+   
     switch(choose)
     {case 0:
      exit(1);
@@ -70,10 +71,24 @@ while(1)
     rest(&newpet,val2);
     break;
     case 3:
-    exercise(&newpet);
+    
+    
+    
+    if(sectime==10)
+    {
+        printf("===Your train successed ten times\n");
+        printf("===Now total is %d average is %f\n ",sectime*20,(double)(sectime*20)/10);
+        printf("===Now you can initalize successful time by pressing 5===\n");
+        break;
+    }
+    exercise(&newpet,&sectime);
+    printf("===now sectime is %d===\n",sectime);
     break;
     case 4:
     showstatus(&newpet);
+    break;
+    case 5:
+    initial_sectime(&sectime);
     default:
     break;}
 }

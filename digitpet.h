@@ -13,7 +13,8 @@ void Drawpets();
 void getpetsname(char name[],pet *p);
 void feed(pet *p,int val);
 void rest(pet *p,int val);
-void exercise(pet *p);
+void exercise(pet *p,int *sectime);
 void menuprint();
 void showstatus(pet *p);
+void initial_sectime(int *sectime);
 #endif
